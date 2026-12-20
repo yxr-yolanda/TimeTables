@@ -1,26 +1,27 @@
 # TimeTables
 
-## 文件命名格式
+## 文件命名规则
 
 课程表和考试日历统一使用以下格式：
 
 ```text
-学年_学期名称_日历类型.ics
+学年-学期-类型.ics
 ```
 
 字段规则如下：
 
 - 学年使用 `YYYY-YYYY`，例如 `2026-2027`
-- 学期名称使用 `First_Semester` 或 `Second_Semester`
-- 日历类型使用 `Timetable` 或 `Exams`
+- 学期使用 `1` 或 `2`
+- 类型使用 `Timetable` 或 `Exams`
+- 类型放在文件名末尾，不添加额外前缀
 
 示例：
 
 ```text
-2026-2027_First_Semester_Timetable.ics
-2026-2027_First_Semester_Exams.ics
-2026-2027_Second_Semester_Timetable.ics
-2026-2027_Second_Semester_Exams.ics
+2026-2027-1-Timetable.ics
+2026-2027-1-Exams.ics
+2026-2027-2-Timetable.ics
+2026-2027-2-Exams.ics
 ```
 
 目录按学年和学期划分：
@@ -30,4 +31,47 @@
 2026-2027-2/
 ```
 
-当前考试日历文件为 `2026-2027_First_Semester_Exams.ics`。
+## 日历事件规则
+
+### 课程表事件
+
+- `SUMMARY` 使用课程名称
+- `LOCATION` 使用校区、教学楼和教室
+- `DESCRIPTION` 包含课程代码、学分、教师、上课周次、星期、节次和备注
+- 原始文件提供学分时填写学分，没有提供时省略
+
+示例：
+
+```text
+SUMMARY: 数据结构与算法设计1
+LOCATION: 嘉定校区·博楼B412
+DESCRIPTION:
+课程代码：CST230501
+学分：3
+教师：教师姓名
+上课周次：第1-16周
+上课时间：星期五 1-2节
+备注：
+```
+
+### 考试事件
+
+- `SUMMARY` 使用 `Exam - 课程名称`
+- `LOCATION` 使用校区、教学楼和考场
+- `DESCRIPTION` 包含课程代码、学分、考试类型、考试周次和备注
+- 原始文件提供学分时填写学分，没有提供时省略
+
+示例：
+
+```text
+SUMMARY: Exam - 数据结构与算法设计1
+LOCATION: 嘉定校区·博楼B412
+DESCRIPTION:
+课程代码：CST230501
+学分：3
+考试类型：期末考试
+考试周次：第18周
+备注：以教务系统最终安排为准
+```
+
+课程和考试分别放在 `Timetable` 与 `Exams` 文件中，事件名称和文件类型保持统一。
